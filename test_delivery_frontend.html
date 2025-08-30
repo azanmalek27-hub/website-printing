@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Delivery Frontend</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; border: 1px solid #ccc; padding: 15px; }
+        .delivery-option { margin: 10px 0; padding: 10px; border: 1px solid #ddd; }
+        .result { padding: 10px; margin: 5px 0; border-radius: 4px; }
+        .pass { background-color: #d4edda; color: #155724; }
+        .fail { background-color: #f8d7da; color: #721c24; }
+        .info { background-color: #d1ecf1; color: #0c5460; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 4px; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>🚚 Test Delivery Timeline Frontend</h1>
+    
+    <div class="test-section">
+        <h2>Simulated Delivery Options</h2>
+        <div class="delivery-option">
+            <label>
+                <input type="radio" name="delivery" value="standard" checked data-delivery-markup="0" data-delivery-name="Standard (3 Working Days)">
+                3 Working Days - Standard (RM sama, tiada perubahan)
+            </label>
+        </div>
+        <div class="delivery-option">
+            <label>
+                <input type="radio" name="delivery" value="next-day" data-delivery-markup="0.3" data-delivery-name="Next Working Day (+30%)">
+                Next Working Day - +30% (RM kena tambah 30%)
+            </label>
+        </div>
+        <div class="delivery-option">
+            <label>
+                <input type="radio" name="delivery" value="same-day" data-delivery-markup="0.5" data-delivery-name="Same Day (+50%)">
+                Same Day - +50% (RM kena tambah 50%)
+            </label>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Smart Quote Simulation</h2>
+        <div style="border: 1px solid #ccc; padding: 15px; background: #f8f9fa;">
+            <h3>Smart Quote</h3>
+            <div id="quote-breakdown">
+                <div>Banner (3×2 ft): <span id="quote-sqft">6</span> sqft</div>
+                <div>Material: <span id="quote-material">Standard Vinyl RM8/sqft</span></div>
+                <div>Machine: <span id="quote-machine">Eco-Solvent Printer +RM0/sqft</span></div>
+                <div>Quantity: <span id="quote-quantity">1</span></div>
+                <div>Subtotal: <span id="quote-subtotal">RM 48.00</span></div>
+                <div>SST (10%): <span id="quote-sst">RM 4.80</span></div>
+                <div><span id="quote-delivery-name">Delivery (Standard)</span>: <span id="quote-delivery-cost">Standard</span></div>
+                <div style="border-top: 1px solid #ccc; padding-top: 10px; font-weight: bold;">
+                    Total: <span id="quote-total">RM 52.80</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <button onclick="testDeliveryFunctionality()">🧪 Test Delivery Functionality</button>
+        <button onclick="testAllDeliveryOptions()">🚚 Test All Delivery Options</button>
+    </div>
+    
+    <div id="results"></div>
+
+    <script>
+        // Simulate the Smart Quote functions from the actual page
+        function getDeliveryMarkupFromData() {
+            const selectedDelivery = document.querySelector('input[name="delivery"]:checked');
+            if (selectedDelivery && selectedDelivery.hasAttribute('data-delivery-markup')) {
+                return parseFloat(selectedDelivery.getAttribute('data-delivery-markup')) || 0;
+            }
+            return 0;
+        }
+        
+        function updateSmartQuote() {
+            const baseSubtotal = 48.00; // 6 sqft × RM8
+            const sst = baseSubtotal * 0.10; // 10%
+            const subtotalWithSST = baseSubtotal + sst; // 52.80
+            
+            const deliveryMarkup = getDeliveryMarkupFromData();
+            const finalTotal = subtotalWithSST * (1 + deliveryMarkup);
+            
+            // Update delivery display
+            const deliveryNameEl = document.getElementById('quote-delivery-name');
+            const deliveryCostEl = document.getElementById('quote-delivery-cost');
+            const totalEl = document.getElementById('quote-total');
+            
+            if (deliveryMarkup === 0) {
+                deliveryNameEl.textContent = 'Delivery (Standard)';
+                deliveryCostEl.textContent = 'Standard';
+            } else {
+                const percentage = (deliveryMarkup * 100).toFixed(0);
+                deliveryNameEl.textContent = `Delivery (+${percentage}%)`;
+                const deliveryCost = subtotalWithSST * deliveryMarkup;
+                deliveryCostEl.textContent = `+RM ${deliveryCost.toFixed(2)}`;
+            }
+            
+            totalEl.textContent = `RM ${finalTotal.toFixed(2)}`;
+            
+            return {
+                deliveryMarkup,
+                subtotalWithSST,
+                finalTotal
+            };
+        }
+        
+        function handleDeliveryChange(element) {
+            const deliveryMarkup = parseFloat(element.getAttribute('data-delivery-markup')) || 0;
+            const deliveryName = element.getAttribute('data-delivery-name') || element.value;
+            
+            console.log('🚚 Delivery changed to:', element.value, 'Markup:', (deliveryMarkup * 100) + '%');
+            
+            const result = updateSmartQuote();
+            
+            addResult(`✅ Delivery updated: ${deliveryName} → Total: RM${result.finalTotal.toFixed(2)}`, 'pass');
+        }
+        
+        function addResult(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = `result ${type}`;
+            div.textContent = message;
+            document.getElementById('results').appendChild(div);
+        }
+        
+        function testDeliveryFunctionality() {
+            addResult('🧪 Testing Delivery Functionality...', 'info');
+            
+            // Test data attribute reading
+            const deliveryOptions = document.querySelectorAll('input[name="delivery"]');
+            addResult(`Found ${deliveryOptions.length} delivery options`, 'info');
+            
+            deliveryOptions.forEach((option, index) => {
+                const markup = option.getAttribute('data-delivery-markup');
+                const name = option.getAttribute('data-delivery-name');
+                addResult(`Option ${index + 1}: ${option.value} (${markup}) - ${name}`, 'info');
+            });
+            
+            // Test current selection
+            const current = updateSmartQuote();
+            addResult(`Current total: RM${current.finalTotal.toFixed(2)} (${(current.deliveryMarkup * 100)}% markup)`, 'pass');
+        }
+        
+        function testAllDeliveryOptions() {
+            addResult('🚚 Testing All Delivery Options...', 'info');
+            
+            const expectedTotals = {
+                'standard': 52.80,
+                'next-day': 68.64,  // 52.80 * 1.3
+                'same-day': 79.20   // 52.80 * 1.5
+            };
+            
+            const deliveryOptions = document.querySelectorAll('input[name="delivery"]');
+            
+            deliveryOptions.forEach((option) => {
+                // Simulate clicking the option
+                option.checked = true;
+                
+                const result = updateSmartQuote();
+                const expected = expectedTotals[option.value];
+                
+                if (Math.abs(result.finalTotal - expected) < 0.01) {
+                    addResult(`✅ ${option.value}: RM${result.finalTotal.toFixed(2)} (correct)`, 'pass');
+                } else {
+                    addResult(`❌ ${option.value}: Expected RM${expected}, got RM${result.finalTotal.toFixed(2)}`, 'fail');
+                }
+            });
+            
+            // Reset to standard
+            document.querySelector('input[value="standard"]').checked = true;
+            updateSmartQuote();
+        }
+        
+        // Initialize event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            const deliveryOptions = document.querySelectorAll('input[name="delivery"]');
+            deliveryOptions.forEach(option => {
+                option.addEventListener('change', function() {
+                    handleDeliveryChange(this);
+                });
+            });
+            
+            // Initial update
+            updateSmartQuote();
+            
+            addResult('🎯 Delivery Frontend Test Ready', 'info');
+            addResult('Klik delivery options di atas untuk test perubahan harga', 'info');
+        });
+    </script>
+</body>
+</html>

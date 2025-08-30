@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Delivery Markups</title>
+</head>
+<body>
+    <h1>Test Delivery Markup Calculations</h1>
+    <div id="results"></div>
+    
+    <script>
+        function addResult(message, type = 'info') {
+            const div = document.createElement('div');
+            div.style.padding = '10px';
+            div.style.margin = '5px';
+            div.style.border = '1px solid #ccc';
+            div.style.backgroundColor = type === 'pass' ? '#d4edda' : type === 'fail' ? '#f8d7da' : '#d1ecf1';
+            div.textContent = message;
+            document.getElementById('results').appendChild(div);
+        }
+        
+        async function testDeliveryCalculations() {
+            addResult('🧮 Testing Delivery Markup Calculations');
+            
+            const testCases = [
+                {
+                    name: 'Standard Delivery (0%)',
+                    data: { material: 'standard_vinyl', machine: 'eco-solvent_printer', delivery: 'standard', sqft: 6, quantity: 1 },
+                    expectedMarkup: 0,
+                    expectedBase: 52.8 // (8*6*1) + 10% SST = 48 + 4.8 = 52.8
+                },
+                {
+                    name: 'Next Day Delivery (+30%)',
+                    data: { material: 'standard_vinyl', machine: 'eco-solvent_printer', delivery: 'next-day', sqft: 6, quantity: 1 },
+                    expectedMarkup: 0.3,
+                    expectedTotal: 68.64 // 52.8 * 1.3 = 68.64
+                },
+                {
+                    name: 'Same Day Delivery (+50%)',
+                    data: { material: 'standard_vinyl', machine: 'eco-solvent_printer', delivery: 'same-day', sqft: 6, quantity: 1 },
+                    expectedMarkup: 0.5,
+                    expectedTotal: 79.2 // 52.8 * 1.5 = 79.2
+                }
+            ];
+            
+            for (const testCase of testCases) {
+                try {
+                    const response = await fetch('http://localhost:8000/api/quote/banner', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(testCase.data)
+                    });
+                    
+                    if (response.ok) {
+                        const result = await response.json();
+                        const actualMarkup = result.data.delivery.markup_percentage / 100;
+                        const actualTotal = result.data.pricing.final_total;
+                        
+                        if (Math.abs(actualMarkup - testCase.expectedMarkup) < 0.01) {
+                            addResult(`✅ ${testCase.name}: Markup ${(actualMarkup*100)}% correct`, 'pass');
+                        } else {
+                            addResult(`❌ ${testCase.name}: Expected ${(testCase.expectedMarkup*100)}%, got ${(actualMarkup*100)}%`, 'fail');
+                        }
+                        
+                        if (testCase.expectedTotal && Math.abs(actualTotal - testCase.expectedTotal) < 0.01) {
+                            addResult(`✅ ${testCase.name}: Total RM${actualTotal} correct`, 'pass');
+                        } else if (testCase.expectedTotal) {
+                            addResult(`❌ ${testCase.name}: Expected RM${testCase.expectedTotal}, got RM${actualTotal}`, 'fail');
+                        } else {
+                            addResult(`ℹ️ ${testCase.name}: Total RM${actualTotal} (base case)`, 'info');
+                        }
+                        
+                    } else {
+                        addResult(`❌ ${testCase.name}: API Error ${response.status}`, 'fail');
+                    }
+                } catch (error) {
+                    addResult(`❌ ${testCase.name}: ${error.message}`, 'fail');
+                }
+            }
+        }
+        
+        // Run tests when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            testDeliveryCalculations();
+        });
+    </script>
+</body>
+</html>

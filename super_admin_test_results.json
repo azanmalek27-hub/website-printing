@@ -1,0 +1,259 @@
+{
+    "timestamp": "2025-08-26 05:33:53",
+    "total_tests": 133,
+    "passed_tests": 54,
+    "failed_tests": 79,
+    "success_rate": 40.6,
+    "results": [
+        {
+            "test": "Route: GET \/admin\/super-admin\/dashboard",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: POST \/admin\/super-admin\/refresh-stats",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: POST \/admin\/super-admin\/health-check",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: POST \/admin\/super-admin\/clear-cache",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/users",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/users\/data",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: POST \/admin\/super-admin\/users",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: PUT \/admin\/super-admin\/users\/{user}",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: DELETE \/admin\/super-admin\/users\/{user}",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: POST \/admin\/super-admin\/users\/{user}\/toggle-status",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: POST \/admin\/super-admin\/users\/bulk-action",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/security",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/security\/sessions",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/security\/audit",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: POST \/admin\/super-admin\/security\/terminate-session\/{session}",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/security\/export-audit",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/security\/stats",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/database",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/database\/tables",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: POST \/admin\/super-admin\/database\/optimize",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: POST \/admin\/super-admin\/database\/optimize-table",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/database\/backup",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: POST \/admin\/super-admin\/database\/query",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/database\/export-table\/{table}",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/backups",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/backups\/list",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: POST \/admin\/super-admin\/backups\/create",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/backups\/progress\/{backup}",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/backups\/download\/{backup}",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: DELETE \/admin\/super-admin\/backups\/{backup}",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/backups\/restore-options",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: POST \/admin\/super-admin\/backups\/restore",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/logs",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/logs\/live",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/logs\/application",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/logs\/errors",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/logs\/access",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/logs\/security",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: POST \/admin\/super-admin\/logs\/clear",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/logs\/export",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: POST \/admin\/super-admin\/maintenance\/optimize",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: POST \/admin\/super-admin\/maintenance\/clear-cache",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: POST \/admin\/super-admin\/maintenance\/restart-services",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "Route: GET \/admin\/super-admin\/maintenance\/system-info",
+            "status": "FAIL",
+            "message": "Route not found or not accessible"
+        },
+        {
+            "test": "View: resources\/views\/admin\/super-admin\/dashboard.blade.php",
+            "status": "PASS",
+            "message": "View file exists"
+        },
+        {
+            "test": "View: resources\/views\/admin\/super-admin\/users.blade.php",
+            "status": "PASS",
+            "message": "View file exists"
+        },
+        {
+            "test": "View: resources\/views\/admin\/super-admin\/security.blade.php",
+            "status": "PASS",
+            "message": "View file exists"
+        },
+        {
+            "test": "View: resources\/views\/admin\/super-admin\/database.blade.php",
+            "status": "PASS",
+            "message": "View file exists"
+        },
+        {
+            "test": "View: resources\/views\/admin\/super-admin\/backups.blade.php",
+            "status": "PASS",
+            "message": "View file exists"
+        },
+        {
+            "test": "View: resources\/views\/admin\/super-admin\/logs.blade.php",
+            "status": "PASS",
+            "message": "View file exists"
+        }
+    ]
+}
