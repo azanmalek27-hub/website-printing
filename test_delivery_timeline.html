@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Timeline Section Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; }
+        .test-section { margin: 30px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .result { margin-top: 20px; padding: 10px; border-radius: 4px; }
+        .success { background-color: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
+        .info { background-color: #d1ecf1; border: 1px solid #bee5eb; color: #0c5460; }
+        .warning { background-color: #fff3cd; border: 1px solid #ffeaa7; color: #856404; }
+        button { padding: 10px 20px; margin: 5px; border: none; border-radius: 4px; cursor: pointer; }
+        .btn-primary { background-color: #007bff; color: white; }
+        .mockup { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin: 20px 0; }
+        .section-header { display: flex; align-items: center; margin-bottom: 20px; }
+        .icon-container { 
+            width: 40px; height: 40px; 
+            background: linear-gradient(135deg, #f97316, #dc2626); 
+            border-radius: 8px; 
+            display: flex; align-items: center; justify-content: center; 
+            margin-right: 15px;
+            color: white; font-size: 16px;
+        }
+        .option-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .option-card { 
+            border: 2px solid #e5e7eb; border-radius: 12px; padding: 20px; text-align: center; 
+            cursor: pointer; transition: all 0.2s;
+        }
+        .option-card:hover { border-color: #3b82f6; background-color: #eff6ff; }
+        .option-card.selected { border-color: #3b82f6; background-color: #dbeafe; }
+        .option-icon { 
+            width: 48px; height: 48px; 
+            background: linear-gradient(135deg, #f97316, #dc2626); 
+            border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; 
+            margin: 0 auto 12px; color: white;
+        }
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-top: 8px; }
+        .badge-orange { background-color: #fed7aa; color: #ea580c; }
+        .badge-green { background-color: #dcfce7; color: #16a34a; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 4px; overflow-x: auto; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <h1>🕒 Delivery Timeline Section Test</h1>
+    
+    <div class="success">
+        <strong>✅ New Implementation Features:</strong>
+        <ul>
+            <li>🏗️ <strong>Separate Section:</strong> Moved from Additional Options to its own section</li>
+            <li>🎨 <strong>Consistent Design:</strong> Matches Material, Technology, and Dimension sections</li>
+            <li>🕒 <strong>Clock Icon:</strong> Orange-red gradient with clock icon throughout</li>
+            <li>📱 <strong>Responsive Grid:</strong> 1 column mobile, 2 tablet, 3 desktop</li>
+            <li>💫 <strong>Option Cards:</strong> Same style as Finishing Options with hover effects</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>🎯 Visual Mockup</h2>
+        <p>This shows how the new Delivery Timeline section should appear:</p>
+        
+        <div class="mockup">
+            <div class="section-header">
+                <div class="icon-container">🕒</div>
+                <div>
+                    <h2 style="font-size: 24px; font-weight: bold; margin: 0;">Delivery Timeline</h2>
+                </div>
+            </div>
+            
+            <div class="option-cards">
+                <div class="option-card">
+                    <div class="option-icon">🕒</div>
+                    <h4 style="margin: 0 0 4px; font-weight: 600;">Standard</h4>
+                    <p style="margin: 0 0 8px; color: #6b7280; font-size: 14px;">168 hours</p>
+                    <span class="badge badge-green">Standard</span>
+                </div>
+                
+                <div class="option-card selected">
+                    <div class="option-icon">🕒</div>
+                    <h4 style="margin: 0 0 4px; font-weight: 600;">Express</h4>
+                    <p style="margin: 0 0 8px; color: #6b7280; font-size: 14px;">72 hours</p>
+                    <span class="badge badge-orange">+50%</span>
+                </div>
+                
+                <div class="option-card">
+                    <div class="option-icon">🕒</div>
+                    <h4 style="margin: 0 0 4px; font-weight: 600;">Rush</h4>
+                    <p style="margin: 0 0 8px; color: #6b7280; font-size: 14px;">24 hours</p>
+                    <span class="badge badge-orange">+100%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>📋 Test Checklist</h2>
+        <div class="info">
+            <p><strong>Open:</strong> <a href="http://localhost:8000/products/inkjet-printing/banner" target="_blank">Banner Configurator</a></p>
+            
+            <h4>✅ Visual Tests:</h4>
+            <ul style="margin: 10px 0;">
+                <li>Section 4 should be "Delivery Timeline" (not in Additional Options)</li>
+                <li>Header should have orange-red gradient icon with clock</li>
+                <li>Options should be in card format (not radio button list)</li>
+                <li>Each card should have centered clock icon</li>
+                <li>Cards should show tier name, hours, and pricing badge</li>
+                <li>Grid should be responsive (1/2/3 columns)</li>
+            </ul>
+            
+            <h4>🔧 Functional Tests:</h4>
+            <ul style="margin: 10px 0;">
+                <li>Clicking cards should select delivery option</li>
+                <li>Selected card should have blue border/background</li>
+                <li>Selection should trigger price calculation</li>
+                <li>Quote panel should update with delivery costs</li>
+                <li>State should persist in localStorage</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🎨 Design Specifications</h2>
+        <pre>
+Section Structure:
+├── enterprise-card (white background, padding, shadow)
+├── Header (icon + title)
+│   ├── orange-red gradient icon (fas fa-clock)
+│   └── "Delivery Timeline" title
+└── Grid Layout
+    ├── grid-cols-1 md:grid-cols-2 lg:grid-cols-3
+    └── gap-4
+
+Card Structure (option-card):
+├── sr-only radio input (Alpine.js binding)
+├── Centered layout (flex flex-col items-center)
+├── Clock icon (orange-red gradient, rounded-full)
+├── Tier name (font-semibold)
+├── Hours display (text-gray-600)
+└── Pricing badge (orange for premium, green for standard)
+        </pre>
+    </div>
+
+    <div class="test-section">
+        <h2>🔍 Browser Console Tests</h2>
+        <p>Run these commands in browser console on banner page:</p>
+        <pre>
+// Test 1: Check if delivery section exists
+let deliverySection = document.querySelector('h2:contains("Delivery Timeline")');
+console.log('Delivery section found:', !!deliverySection);
+
+// Test 2: Check delivery options
+let deliveryOptions = document.querySelectorAll('input[name="delivery_tier"]');
+console.log('Delivery options found:', deliveryOptions.length);
+
+// Test 3: Check Alpine.js binding
+let bannerComponent = document.querySelector('[x-data*="bannerConfigurator"]');
+if (bannerComponent && bannerComponent.__x) {
+    console.log('Selected delivery tier:', bannerComponent.__x.$data.selectedDeliveryTierId);
+} else {
+    console.log('Alpine component not found');
+}
+
+// Test 4: Test selection
+if (deliveryOptions.length > 0) {
+    deliveryOptions[1].click(); // Select second option
+    console.log('Clicked delivery option, check if pricing updates');
+}
+        </pre>
+    </div>
+
+    <div class="warning">
+        <strong>⚠️ Section Numbering:</strong><br>
+        With the new Delivery Timeline section, the order is now:<br>
+        1. Material Selection<br>
+        2. Technology Selection<br>
+        3. Dimensions<br>
+        4. <strong>Delivery Timeline</strong> (NEW)<br>
+        5. Additional Options (Finishing, Artwork, etc.)
+    </div>
+
+    <script>
+        console.log('🕒 Delivery Timeline Test loaded');
+        console.log('Open banner configurator and verify the new section appears correctly');
+    </script>
+</body>
+</html>

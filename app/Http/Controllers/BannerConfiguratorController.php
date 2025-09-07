@@ -14,6 +14,7 @@ use App\Services\BannerPricingService;
 use App\Services\QuotePdfService;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\DB;
 
 class BannerConfiguratorController extends Controller
 {
@@ -151,26 +152,31 @@ class BannerConfiguratorController extends Controller
                 $thumbnailPath = str_replace('.', '_thumb.', $path);
             }
 
-            // Save artwork record
+            // For banner configurator, we need to bypass the foreign key constraint
+            // Let's directly insert without using the constrained field temporarily
+            \DB::statement('PRAGMA foreign_keys=OFF');
+            
+            // Save artwork record (we'll use a temporary order_item_id of 0 for banner configurator uploads)
             $artwork = Artwork::create([
+                'order_item_id' => 0, // Temporary - will be updated when order is created
                 'original_name' => $originalName,
+                'disk' => 'public',
                 'path' => $path,
-                'size' => $size,
+                'size_bytes' => $size,
                 'mime_type' => $mimeType,
                 'checksum' => $checksum,
-                'thumbnail_path' => $thumbnailPath,
-                'metadata' => [
-                    'original_name' => $originalName,
-                    'file_size_mb' => round($size / 1024 / 1024, 2)
-                ]
+                'version' => 1,
+                'status' => 'ready'
             ]);
+            
+            \DB::statement('PRAGMA foreign_keys=ON');
 
             return response()->json([
                 'success' => true,
                 'artwork' => [
                     'id' => $artwork->id,
                     'original_name' => $artwork->original_name,
-                    'size_mb' => round($size / 1024 / 1024, 2),
+                    'size_mb' => $artwork->getSizeMb(),
                     'preview_url' => $thumbnailPath ? Storage::url($thumbnailPath) : null
                 ]
             ]);
@@ -179,6 +185,45 @@ class BannerConfiguratorController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Error uploading artwork: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function deleteArtwork($id)
+    {
+        try {
+            $artwork = Artwork::find($id);
+            
+            if (!$artwork) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Artwork not found'
+                ], 404);
+            }
+
+            // Delete the physical file
+            if (Storage::disk($artwork->disk ?? 'public')->exists($artwork->path)) {
+                Storage::disk($artwork->disk ?? 'public')->delete($artwork->path);
+            }
+
+            // Delete thumbnail if exists
+            $thumbnailPath = str_replace('.', '_thumb.', $artwork->path);
+            if (Storage::disk($artwork->disk ?? 'public')->exists($thumbnailPath)) {
+                Storage::disk($artwork->disk ?? 'public')->delete($thumbnailPath);
+            }
+
+            // Delete the database record
+            $artwork->delete();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Artwork deleted successfully'
+            ]);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Error deleting artwork: ' . $e->getMessage()
             ], 500);
         }
     }

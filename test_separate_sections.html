@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Separate Sections Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .test-section { margin: 30px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .success { background-color: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
+        .info { background-color: #d1ecf1; border: 1px solid #bee5eb; color: #0c5460; }
+        .warning { background-color: #fff3cd; border: 1px solid #ffeaa7; color: #856404; }
+        
+        /* Section mockups */
+        .section-mockup { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 12px; padding: 20px; margin: 15px 0; }
+        .section-header { display: flex; align-items: center; margin-bottom: 15px; }
+        .icon-box { 
+            width: 40px; height: 40px; border-radius: 8px; 
+            display: flex; align-items: center; justify-content: center; 
+            margin-right: 15px; color: white; font-size: 16px; font-weight: bold;
+        }
+        .icon-purple { background: linear-gradient(135deg, #8b5cf6, #4f46e5); }
+        .icon-teal { background: linear-gradient(135deg, #14b8a6, #0891b2); }
+        .icon-orange { background: linear-gradient(135deg, #f97316, #dc2626); }
+        .icon-green { background: linear-gradient(135deg, #10b981, #059669); }
+        
+        .upload-area { 
+            border: 2px dashed #d1d5db; border-radius: 8px; padding: 30px; text-align: center; 
+            background: #f9fafb; margin: 15px 0;
+        }
+        .upload-icon { 
+            width: 64px; height: 64px; background: linear-gradient(135deg, #8b5cf6, #4f46e5);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 15px; color: white; font-size: 24px;
+        }
+        .textarea-area { margin: 15px 0; }
+        .textarea-mockup { 
+            width: 100%; height: 80px; border: 2px solid #d1d5db; border-radius: 8px; 
+            padding: 10px; background: white; resize: none;
+        }
+        .section-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        
+        h1, h2, h3 { margin-top: 0; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 4px; overflow-x: auto; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <h1>📋 Separate Sections Implementation Test</h1>
+    
+    <div class="success">
+        <strong>✅ New Structure Implemented:</strong>
+        <ul>
+            <li>🎨 <strong>Upload Artwork:</strong> Moved to Section 5 with purple-indigo theme</li>
+            <li>💬 <strong>Additional Request:</strong> Moved to Section 6 with teal-cyan theme</li>
+            <li>🛠️ <strong>Finishing Options:</strong> Now Section 7, streamlined title</li>
+            <li>🏗️ <strong>Consistent Design:</strong> All sections follow enterprise-card pattern</li>
+            <li>🎯 <strong>Clear Separation:</strong> Each functionality gets dedicated focus</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>🎨 New Section Structure Overview</h2>
+        <div class="info">
+            <strong>Current Section Order:</strong>
+            <ol style="margin: 10px 0;">
+                <li><strong>Material Selection</strong> - Choose banner material</li>
+                <li><strong>Technology Selection</strong> - Select printing technology</li>
+                <li><strong>Dimensions</strong> - Set width, height, quantity</li>
+                <li><strong>Delivery Timeline</strong> - Choose delivery speed (🕒 Orange-Red)</li>
+                <li><strong>Upload Artwork</strong> - File upload functionality (📤 Purple-Indigo)</li>
+                <li><strong>Additional Request</strong> - Special requirements (💬 Teal-Cyan)</li>
+                <li><strong>Finishing Options</strong> - Add-on finishing services (🛠️ Green)</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>📤 Section 5: Upload Artwork</h2>
+        <div class="section-mockup">
+            <div class="section-header">
+                <div class="icon-box icon-purple">📤</div>
+                <h3>Upload Artwork</h3>
+            </div>
+            
+            <div class="upload-area">
+                <div class="upload-icon">📤</div>
+                <h4>Drop your artwork here</h4>
+                <p>or click to browse files</p>
+                <p><small>Supports: PNG, JPG, PDF, AI, PSD, EPS, SVG</small></p>
+                <p><small>Maximum file size: 200MB</small></p>
+            </div>
+            
+            <div style="background: #ecfdf5; border: 1px solid #bbf7d0; border-radius: 8px; padding: 15px; margin-top: 15px;">
+                <strong>Enhanced Features:</strong>
+                <ul>
+                    <li>Large purple gradient upload icon</li>
+                    <li>Better file type and size information</li>
+                    <li>Improved uploaded file display with gradient backgrounds</li>
+                    <li>Styled "Upload Different File" button</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>💬 Section 6: Additional Request</h2>
+        <div class="section-mockup">
+            <div class="section-header">
+                <div class="icon-box icon-teal">💬</div>
+                <h3>Additional Request</h3>
+            </div>
+            
+            <div class="flex items-center" style="display: flex; align-items: center; margin-bottom: 15px;">
+                <div class="icon-box icon-teal" style="width: 32px; height: 32px; margin-right: 10px;">💬</div>
+                <div>
+                    <h4 style="margin: 0;">Special Requirements</h4>
+                    <p style="margin: 0; color: #6b7280; font-size: 14px;">Tell us about any specific needs for your banner</p>
+                </div>
+            </div>
+            
+            <div class="textarea-area">
+                <textarea class="textarea-mockup" placeholder="Any special requirements or instructions for your banner..."></textarea>
+                <div style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: #6b7280;">
+                    <span style="background: #f3f4f6; padding: 4px 8px; border-radius: 4px;">Optional - Leave blank if not needed</span>
+                    <span><strong>0</strong>/500</span>
+                </div>
+            </div>
+            
+            <div style="background: #ecfdf5; border: 1px solid #bbf7d0; border-radius: 8px; padding: 15px; margin-top: 15px;">
+                <strong>Enhanced Features:</strong>
+                <ul>
+                    <li>Teal-cyan gradient theme throughout</li>
+                    <li>Descriptive header with icon and explanation</li>
+                    <li>Improved placeholder text and help text</li>
+                    <li>Better character counter styling</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-grid">
+        <div class="test-section">
+            <h2>🧪 Visual Tests</h2>
+            <p><strong>Open:</strong> <a href="http://localhost:8000/products/inkjet-printing/banner" target="_blank">Banner Configurator</a></p>
+            
+            <h4>Checklist:</h4>
+            <ul style="font-size: 14px;">
+                <li>Section 5 = "Upload Artwork" (purple theme)</li>
+                <li>Section 6 = "Additional Request" (teal theme)</li>
+                <li>Section 7 = "Finishing Options" (green theme)</li>
+                <li>Each section has enterprise-card styling</li>
+                <li>Upload area has large purple icon</li>
+                <li>Additional Request has descriptive header</li>
+                <li>All functionality works as before</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h2>🔧 Functional Tests</h2>
+            
+            <h4>Upload Artwork:</h4>
+            <ul style="font-size: 14px;">
+                <li>Click upload area opens file dialog</li>
+                <li>Drag & drop works</li>
+                <li>File validation works</li>
+                <li>Delete artwork works</li>
+                <li>Upload after delete works</li>
+            </ul>
+            
+            <h4>Additional Request:</h4>
+            <ul style="font-size: 14px;">
+                <li>Typing in textarea works</li>
+                <li>Character counter updates</li>
+                <li>Text saves to Alpine state</li>
+                <li>Form submission includes text</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>💻 Browser Console Tests</h2>
+        <pre>
+// Test 1: Check new section structure
+console.log('Upload Artwork Section:', document.querySelector('h2:contains("Upload Artwork")'));
+console.log('Additional Request Section:', document.querySelector('h2:contains("Additional Request")'));
+console.log('Finishing Options Section:', document.querySelector('h2:contains("Finishing Options")'));
+
+// Test 2: Verify upload functionality
+console.log('Upload dropzone:', document.getElementById('banner-upload-dropzone'));
+console.log('File input:', document.getElementById('banner-file-input'));
+
+// Test 3: Verify Additional Request functionality
+let textarea = document.querySelector('textarea[x-model="additionalRequest"]');
+console.log('Additional Request textarea:', textarea);
+if (textarea) {
+    textarea.value = 'Test input';
+    textarea.dispatchEvent(new Event('input'));
+    console.log('Test input added');
+}
+
+// Test 4: Check Alpine.js state
+let component = document.querySelector('[x-data*="bannerConfigurator"]');
+if (component && component.__x) {
+    console.log('Artwork state:', component.__x.$data.artwork);
+    console.log('Additional Request state:', component.__x.$data.additionalRequest);
+}
+        </pre>
+    </div>
+
+    <div class="warning">
+        <strong>⚠️ Important Changes:</strong>
+        <ul>
+            <li><strong>Better Organization:</strong> Each major functionality now has dedicated section</li>
+            <li><strong>Improved UX:</strong> Clearer visual hierarchy and focused interactions</li>
+            <li><strong>Enhanced Styling:</strong> Consistent enterprise design with unique color themes</li>
+            <li><strong>Same Functionality:</strong> All existing features preserved and enhanced</li>
+        </ul>
+    </div>
+
+    <script>
+        console.log('📋 Separate Sections Test loaded');
+        console.log('Open banner configurator to see the new structure');
+    </script>
+</body>
+</html>

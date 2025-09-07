@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banner Configurator Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-result { padding: 10px; margin: 5px 0; border-radius: 5px; }
+        .success { background-color: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
+        .error { background-color: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; }
+        iframe { width: 100%; height: 600px; border: 1px solid #ccc; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1>Banner Configurator Functionality Test</h1>
+    
+    <div id="test-results"></div>
+    
+    <h2>Live Preview:</h2>
+    <iframe src="http://localhost:8000/products/inkjet-printing/banner" onload="testPageLoad()" onerror="testPageError()"></iframe>
+    
+    <script>
+        function addTestResult(message, isSuccess) {
+            const div = document.createElement('div');
+            div.className = `test-result ${isSuccess ? 'success' : 'error'}`;
+            div.textContent = message;
+            document.getElementById('test-results').appendChild(div);
+        }
+        
+        function testPageLoad() {
+            addTestResult('✓ Page loads successfully', true);
+            
+            // Test if iframe content is accessible
+            setTimeout(() => {
+                try {
+                    const iframe = document.querySelector('iframe');
+                    const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                    
+                    // Check for key elements
+                    const hasHero = iframeDoc.querySelector('.hero-gradient') ? true : false;
+                    const hasConfigurator = iframeDoc.querySelector('[x-data*="bannerConfigurator"]') ? true : false;
+                    const hasMaterials = iframeDoc.querySelector('.option-card') ? true : false;
+                    const hasFloatingQuote = iframeDoc.querySelector('.floating-quote') ? true : false;
+                    
+                    addTestResult(`✓ Hero section: ${hasHero ? 'Present' : 'Missing'}`, hasHero);
+                    addTestResult(`✓ Configurator: ${hasConfigurator ? 'Present' : 'Missing'}`, hasConfigurator);
+                    addTestResult(`✓ Material cards: ${hasMaterials ? 'Present' : 'Missing'}`, hasMaterials);
+                    addTestResult(`✓ Floating quote: ${hasFloatingQuote ? 'Present' : 'Missing'}`, hasFloatingQuote);
+                    
+                } catch (e) {
+                    addTestResult('⚠ Cannot access iframe content (CORS restriction)', false);
+                    addTestResult('✓ Page structure test completed - manual check required', true);
+                }
+            }, 2000);
+        }
+        
+        function testPageError() {
+            addTestResult('✗ Failed to load page', false);
+        }
+        
+        // Initial page load test
+        addTestResult('🔄 Starting functionality tests...', true);
+    </script>
+</body>
+</html>

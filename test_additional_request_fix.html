@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Additional Request Fix Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .test-section { margin: 30px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .result { margin-top: 20px; padding: 10px; border-radius: 4px; }
+        .success { background-color: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
+        .error { background-color: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; }
+        .info { background-color: #d1ecf1; border: 1px solid #bee5eb; color: #0c5460; }
+        .warning { background-color: #fff3cd; border: 1px solid #ffeaa7; color: #856404; }
+        button { padding: 10px 20px; margin: 5px; border: none; border-radius: 4px; cursor: pointer; }
+        .btn-primary { background-color: #007bff; color: white; }
+        .btn-success { background-color: #28a745; color: white; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 4px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Additional Request Field Fix Test</h1>
+    
+    <div class="success">
+        <strong>✅ Applied Fixes:</strong>
+        <ul>
+            <li>Replaced <code>enhanced-input</code> class with explicit Tailwind classes</li>
+            <li>Added console logging for input events</li>
+            <li>Improved character counter with null safety</li>
+            <li>Added visual improvements and help text</li>
+            <li>Added test method <code>testAdditionalRequest()</code></li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>🧪 Test Steps</h2>
+        <div class="info">
+            <ol>
+                <li><strong>Open banner page:</strong> <a href="http://localhost:8000/products/inkjet-printing/banner" target="_blank">Banner Configurator</a></li>
+                <li><strong>Check console:</strong> Look for "🔧 Alpine.js initialized with additionalRequest:"</li>
+                <li><strong>Find Additional Request section:</strong> Scroll down to see textarea</li>
+                <li><strong>Test typing:</strong> Type in the textarea field</li>
+                <li><strong>Check character counter:</strong> Should update as you type</li>
+                <li><strong>Check console logging:</strong> Should see "Additional request input:" logs</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🔍 Browser Console Tests</h2>
+        <p>Run these commands in browser console on banner page:</p>
+        <pre>
+// Test 1: Check Alpine.js component
+let bannerComponent = document.querySelector('[x-data*="bannerConfigurator"]');
+if (bannerComponent && bannerComponent.__x) {
+    console.log('✅ Alpine component found');
+    console.log('Additional Request state:', bannerComponent.__x.$data.additionalRequest);
+} else {
+    console.log('❌ Alpine component not found');
+}
+
+// Test 2: Test the built-in test method
+if (bannerComponent && bannerComponent.__x) {
+    bannerComponent.__x.$data.testAdditionalRequest();
+} else {
+    console.log('Cannot run test - component not found');
+}
+
+// Test 3: Check textarea element
+let textarea = document.querySelector('textarea[x-model="additionalRequest"]');
+if (textarea) {
+    console.log('✅ Textarea found');
+    console.log('Current value:', textarea.value);
+    console.log('Placeholder:', textarea.placeholder);
+} else {
+    console.log('❌ Textarea not found');
+}
+
+// Test 4: Manual value test
+if (textarea && bannerComponent) {
+    textarea.value = 'Manual test input';
+    textarea.dispatchEvent(new Event('input'));
+    console.log('Alpine state after manual input:', bannerComponent.__x.$data.additionalRequest);
+}
+
+// Test 5: Character counter
+let counter = document.querySelector('span[x-text*="additionalRequest"]');
+if (counter) {
+    console.log('✅ Character counter found');
+    console.log('Counter text:', counter.textContent);
+} else {
+    console.log('❌ Character counter not found');
+}
+        </pre>
+    </div>
+
+    <div class="test-section">
+        <h2>⚠️ Common Issues & Solutions</h2>
+        
+        <div class="warning">
+            <strong>Issue: Textarea not responding to input</strong><br>
+            <strong>Solution:</strong> Check if Alpine.js is loaded and component is initialized
+        </div>
+        
+        <div class="warning">
+            <strong>Issue: Character counter not updating</strong><br>
+            <strong>Solution:</strong> Added null safety: <code>additionalRequest ? additionalRequest.length : 0</code>
+        </div>
+        
+        <div class="warning">
+            <strong>Issue: CSS styling problems</strong><br>
+            <strong>Solution:</strong> Replaced <code>enhanced-input</code> with explicit Tailwind classes
+        </div>
+        
+        <div class="warning">
+            <strong>Issue: No console logs</strong><br>
+            <strong>Solution:</strong> Added <code>@input</code> event logging for debugging
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🎯 Expected Behavior</h2>
+        <div class="success">
+            <ul>
+                <li>✅ Textarea should be visible and properly styled</li>
+                <li>✅ Typing should work normally</li>
+                <li>✅ Character counter should update in real-time</li>
+                <li>✅ Console should show input events</li>
+                <li>✅ Alpine.js state should sync with textarea value</li>
+                <li>✅ Form submission should include additional request text</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        console.log('🔧 Additional Request Fix Test loaded');
+        console.log('Run the tests above on the banner configurator page');
+    </script>
+</body>
+</html>

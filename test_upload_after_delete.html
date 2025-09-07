@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Upload After Delete</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .test-section { margin: 30px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .result { margin-top: 20px; padding: 10px; border-radius: 4px; }
+        .success { background-color: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
+        .error { background-color: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; }
+        .warning { background-color: #fff3cd; border: 1px solid #ffeaa7; color: #856404; }
+        button { padding: 10px 20px; margin: 5px; border: none; border-radius: 4px; cursor: pointer; }
+        .btn-primary { background-color: #007bff; color: white; }
+        .btn-success { background-color: #28a745; color: white; }
+        .btn-danger { background-color: #dc3545; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Test Upload → Delete → Upload Cycle</h1>
+    
+    <div class="test-section">
+        <h2>Test Instructions</h2>
+        <div class="warning">
+            <strong>Testing Steps:</strong>
+            <ol>
+                <li>Go to <a href="http://localhost:8000/products/inkjet-printing/banner" target="_blank">Banner Configurator</a></li>
+                <li>Upload an artwork file (should work normally)</li>
+                <li>Click the delete (X) button (should delete successfully)</li>
+                <li>Try to upload again (THIS IS THE ISSUE TO TEST)</li>
+                <li>Check browser console for any error messages</li>
+            </ol>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>What to Look For</h2>
+        <ul>
+            <li><strong>Before Fix:</strong> After delete, clicking upload area doesn't open file dialog</li>
+            <li><strong>After Fix:</strong> Upload area should work normally after delete</li>
+            <li><strong>Console Logs:</strong> Look for "🔄 File input reset after delete" and "🔄 Upload area should be visible again"</li>
+        </ul>
+    </div>
+    
+    <div class="test-section">
+        <h2>Common Issues & Solutions</h2>
+        <div class="result">
+            <strong>Issue:</strong> File input doesn't open file dialog<br>
+            <strong>Cause:</strong> File input still has old file selected<br>
+            <strong>Fix:</strong> Reset file input value after delete<br><br>
+            
+            <strong>Issue:</strong> Change event doesn't fire<br>
+            <strong>Cause:</strong> Selecting same file doesn't trigger change event<br>
+            <strong>Fix:</strong> Always clear input value before new selection<br><br>
+            
+            <strong>Issue:</strong> Alpine.js reactivity issues<br>
+            <strong>Cause:</strong> DOM not properly updated after state change<br>
+            <strong>Fix:</strong> Use $nextTick() to ensure DOM is updated
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Debug Console Commands</h2>
+        <p>Open browser console on banner page and try these commands after upload/delete:</p>
+        <pre>
+// Check file input state
+console.log('File input:', document.querySelector('input[type="file"]'));
+console.log('File input value:', document.querySelector('input[type="file"]').value);
+
+// Check Alpine.js state
+console.log('Alpine artwork state:', window.Alpine.raw(document.querySelector('[x-data*="bannerConfigurator"]').__x.$data.artwork));
+
+// Force trigger file input
+document.querySelector('input[type="file"]').click();
+        </pre>
+    </div>
+
+    <script>
+        // Auto-refresh reminder
+        let testCount = 0;
+        
+        function refreshTest() {
+            testCount++;
+            console.log(`🔄 Test cycle ${testCount}: Go test upload → delete → upload again!`);
+        }
+        
+        // Remind every 30 seconds
+        setInterval(refreshTest, 30000);
+        refreshTest();
+    </script>
+</body>
+</html>

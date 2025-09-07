@@ -50,6 +50,7 @@ Route::prefix('api/banner')->group(function () {
     Route::post('/calculate-pricing', [\App\Http\Controllers\BannerConfiguratorController::class, 'calculatePricing'])->name('banner.calculate-pricing');
     Route::post('/convert-units', [\App\Http\Controllers\BannerConfiguratorController::class, 'convertUnits'])->name('banner.convert-units');
     Route::post('/upload-artwork', [\App\Http\Controllers\BannerConfiguratorController::class, 'uploadArtwork'])->name('banner.upload-artwork');
+    Route::delete('/artwork/{id}', [\App\Http\Controllers\BannerConfiguratorController::class, 'deleteArtwork'])->name('banner.delete-artwork');
     Route::post('/generate-quote', [\App\Http\Controllers\BannerConfiguratorController::class, 'generateQuote'])->name('banner.generate-quote');
     Route::post('/add-to-cart', [\App\Http\Controllers\BannerConfiguratorController::class, 'addToCart'])->name('banner.add-to-cart');
 });

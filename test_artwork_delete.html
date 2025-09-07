@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Artwork Delete</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .test-section { margin: 30px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .result { margin-top: 20px; padding: 10px; border-radius: 4px; }
+        .success { background-color: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
+        .error { background-color: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; }
+        button { padding: 10px 20px; margin: 5px; border: none; border-radius: 4px; cursor: pointer; }
+        .btn-primary { background-color: #007bff; color: white; }
+        .btn-danger { background-color: #dc3545; color: white; }
+        input { width: 100px; padding: 5px; margin: 0 10px; }
+    </style>
+</head>
+<body>
+    <h1>Test Artwork Delete Functionality</h1>
+    
+    <div class="test-section">
+        <h2>Test Delete Artwork API</h2>
+        <p>First upload an artwork, then get its ID from the console/response, and test deletion:</p>
+        
+        <div>
+            <label>Artwork ID:</label>
+            <input type="number" id="artworkId" placeholder="Enter artwork ID" value="">
+            <button class="btn-danger" onclick="testDeleteArtwork()">Delete Artwork</button>
+        </div>
+        
+        <div id="deleteResult" class="result" style="display: none;"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Instructions</h2>
+        <ol>
+            <li>Go to <a href="http://localhost:8000/products/inkjet-printing/banner" target="_blank">Banner Configurator</a></li>
+            <li>Upload an artwork file</li>
+            <li>Open browser console (F12)</li>
+            <li>Look for "✅ Upload success:" log and note the artwork ID</li>
+            <li>Enter the ID above and click Delete</li>
+            <li>Check if the file is removed from both UI and server</li>
+        </ol>
+    </div>
+
+    <script>
+        async function fetchCSRFToken() {
+            try {
+                const response = await fetch('http://localhost:8000/products/inkjet-printing/banner');
+                const html = await response.text();
+                const match = html.match(/name="csrf-token" content="([^"]+)"/);
+                return match ? match[1] : null;
+            } catch (error) {
+                console.error('Error fetching CSRF token:', error);
+                return null;
+            }
+        }
+
+        async function testDeleteArtwork() {
+            const artworkId = document.getElementById('artworkId').value;
+            const resultDiv = document.getElementById('deleteResult');
+            
+            if (!artworkId) {
+                resultDiv.innerHTML = '<div class="error">Please enter an artwork ID</div>';
+                resultDiv.style.display = 'block';
+                return;
+            }
+            
+            resultDiv.innerHTML = '<div>Deleting artwork...</div>';
+            resultDiv.style.display = 'block';
+            
+            try {
+                // Get CSRF token
+                const csrfToken = await fetchCSRFToken();
+                if (!csrfToken) {
+                    throw new Error('Could not fetch CSRF token');
+                }
+                
+                console.log('🗑️ Testing delete for artwork ID:', artworkId);
+                
+                const response = await fetch(`http://localhost:8000/api/banner/artwork/${artworkId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'X-CSRF-TOKEN': csrfToken,
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                console.log('📡 Delete response status:', response.status);
+                
+                const responseText = await response.text();
+                console.log('📡 Delete response body:', responseText);
+                
+                let data;
+                try {
+                    data = JSON.parse(responseText);
+                } catch (e) {
+                    data = { raw_response: responseText };
+                }
+                
+                if (response.ok && data.success) {
+                    resultDiv.innerHTML = `
+                        <div class="success">
+                            <strong>✅ Delete Successful!</strong><br>
+                            Artwork ID ${artworkId} has been deleted.<br>
+                            Message: ${data.message || 'Successfully deleted'}
+                        </div>
+                    `;
+                    
+                    // Clear the input
+                    document.getElementById('artworkId').value = '';
+                    
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="error">
+                            <strong>❌ Delete Failed</strong><br>
+                            Status: ${response.status}<br>
+                            Message: ${data.message || 'Unknown error'}<br>
+                            <details><summary>Raw Response</summary><pre>${responseText}</pre></details>
+                        </div>
+                    `;
+                }
+                
+            } catch (error) {
+                console.error('❌ Delete error:', error);
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <strong>❌ Network Error</strong><br>
+                        ${error.message}
+                    </div>
+                `;
+            }
+        }
+        
+        // Auto-focus on input
+        window.onload = function() {
+            document.getElementById('artworkId').focus();
+        };
+    </script>
+</body>
+</html>

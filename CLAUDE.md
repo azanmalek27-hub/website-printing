@@ -93,3 +93,33 @@ Discovers and registers all public GET routes in the page management system.
 
 ## Monitoring
 All public pages are now tracked in the page management system. Any new routes added should be registered using the `pages:register` command to maintain full coverage.
+
+# Automated Git Workflow - MANDATORY RULE
+
+## WAJIB: Automated Git Operations
+**IMPORTANT**: Every time code changes are made, you MUST run the automated git workflow to commit and push changes.
+
+### Available Commands:
+1. **Batch File**: Run `auto-commit.bat` (Windows)
+2. **Manual Commands**: 
+   ```bash
+   git add .
+   git commit -m "Your commit message"
+   git push origin master
+   ```
+
+### Repository Information:
+- **Remote**: https://github.com/azanmalek27-hub/website-printing.git
+- **Branch**: master
+- **Owner**: azanmalek27-hub
+
+### Rules:
+1. **MANDATORY**: Always run git add, commit, and push after any code changes
+2. **Auto-commit script**: Use `auto-commit.bat` for automated workflow
+3. **Commit Messages**: Use descriptive messages or allow auto-generated timestamps
+4. **No Exceptions**: This rule applies to ALL code modifications
+
+### Usage:
+- Double-click `auto-commit.bat` to run automated workflow
+- Script will automatically add, commit with timestamp, and push to GitHub
+- Can provide custom commit message when prompted

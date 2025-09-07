@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Banner Upload</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .test-section { margin: 30px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .upload-area { 
+            border: 2px dashed #ccc; 
+            padding: 40px; 
+            text-align: center; 
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .upload-area:hover { border-color: #007bff; }
+        .result { margin-top: 20px; padding: 10px; border-radius: 4px; }
+        .success { background-color: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
+        .error { background-color: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; }
+        button { padding: 10px 20px; margin: 5px; border: none; border-radius: 4px; cursor: pointer; }
+        .btn-primary { background-color: #007bff; color: white; }
+        .btn-success { background-color: #28a745; color: white; }
+        .loading { display: none; }
+    </style>
+</head>
+<body>
+    <h1>Test Banner Upload Functionality</h1>
+    
+    <div class="test-section">
+        <h2>1. Test Banner Configurator Direct API Call</h2>
+        <input type="file" id="testFile" accept=".jpg,.jpeg,.png,.pdf,.ai,.psd,.eps,.svg">
+        <button class="btn-primary" onclick="testDirectUpload()">Test Upload API</button>
+        <div id="directResult" class="result" style="display: none;"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. Test CSRF Token</h2>
+        <button class="btn-success" onclick="testCSRF()">Test CSRF Token</button>
+        <div id="csrfResult" class="result" style="display: none;"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>3. Test Route Accessibility</h2>
+        <button class="btn-success" onclick="testRoute()">Test /api/banner/upload-artwork Route</button>
+        <div id="routeResult" class="result" style="display: none;"></div>
+    </div>
+
+    <script>
+        // Get CSRF token from meta tag or generate test token
+        function getCSRFToken() {
+            const metaTag = document.querySelector('meta[name="csrf-token"]');
+            if (metaTag) {
+                return metaTag.getAttribute('content');
+            }
+            // For testing, we'll fetch it from the main page
+            return 'test-token';
+        }
+
+        async function fetchCSRFToken() {
+            try {
+                const response = await fetch('http://localhost:8000/products/inkjet-printing/banner');
+                const html = await response.text();
+                const match = html.match(/name="csrf-token" content="([^"]+)"/);
+                return match ? match[1] : null;
+            } catch (error) {
+                console.error('Error fetching CSRF token:', error);
+                return null;
+            }
+        }
+
+        async function testDirectUpload() {
+            const fileInput = document.getElementById('testFile');
+            const resultDiv = document.getElementById('directResult');
+            
+            if (!fileInput.files || fileInput.files.length === 0) {
+                resultDiv.innerHTML = '<div class="error">Please select a file first</div>';
+                resultDiv.style.display = 'block';
+                return;
+            }
+            
+            const file = fileInput.files[0];
+            console.log('Testing upload with file:', file.name, file.type, file.size);
+            
+            resultDiv.innerHTML = '<div class="loading">Uploading...</div>';
+            resultDiv.style.display = 'block';
+            
+            try {
+                // Get CSRF token first
+                const csrfToken = await fetchCSRFToken();
+                if (!csrfToken) {
+                    throw new Error('Could not fetch CSRF token');
+                }
+                
+                const formData = new FormData();
+                formData.append('artwork', file);
+                
+                const response = await fetch('http://localhost:8000/api/banner/upload-artwork', {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': csrfToken,
+                        'Accept': 'application/json'
+                    },
+                    body: formData
+                });
+                
+                console.log('Response status:', response.status);
+                console.log('Response headers:', response.headers);
+                
+                const responseText = await response.text();
+                console.log('Response body:', responseText);
+                
+                let data;
+                try {
+                    data = JSON.parse(responseText);
+                } catch (e) {
+                    data = { raw_response: responseText };
+                }
+                
+                if (response.ok && data.success) {
+                    resultDiv.innerHTML = `
+                        <div class="success">
+                            <strong>✅ Upload Successful!</strong><br>
+                            File: ${data.artwork?.original_name || 'Unknown'}<br>
+                            Size: ${data.artwork?.size_mb || 'Unknown'} MB<br>
+                            ID: ${data.artwork?.id || 'Unknown'}
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="error">
+                            <strong>❌ Upload Failed</strong><br>
+                            Status: ${response.status}<br>
+                            Message: ${data.message || 'Unknown error'}<br>
+                            <details><summary>Raw Response</summary><pre>${responseText}</pre></details>
+                        </div>
+                    `;
+                }
+                
+            } catch (error) {
+                console.error('Upload error:', error);
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <strong>❌ Network Error</strong><br>
+                        ${error.message}
+                    </div>
+                `;
+            }
+        }
+        
+        async function testCSRF() {
+            const resultDiv = document.getElementById('csrfResult');
+            
+            try {
+                const token = await fetchCSRFToken();
+                if (token) {
+                    resultDiv.innerHTML = `
+                        <div class="success">
+                            <strong>✅ CSRF Token Retrieved</strong><br>
+                            Token: ${token.substring(0, 20)}...
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="error">
+                            <strong>❌ Could not retrieve CSRF token</strong>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <strong>❌ Error testing CSRF</strong><br>
+                        ${error.message}
+                    </div>
+                `;
+            }
+            resultDiv.style.display = 'block';
+        }
+        
+        async function testRoute() {
+            const resultDiv = document.getElementById('routeResult');
+            
+            try {
+                // Test with OPTIONS request first
+                const response = await fetch('http://localhost:8000/api/banner/upload-artwork', {
+                    method: 'OPTIONS'
+                });
+                
+                resultDiv.innerHTML = `
+                    <div class="success">
+                        <strong>✅ Route Accessible</strong><br>
+                        Status: ${response.status}<br>
+                        Route exists and is reachable
+                    </div>
+                `;
+                
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <strong>❌ Route Not Accessible</strong><br>
+                        ${error.message}
+                    </div>
+                `;
+            }
+            resultDiv.style.display = 'block';
+        }
+        
+        // Auto-test route on page load
+        window.onload = function() {
+            testRoute();
+            testCSRF();
+        };
+    </script>
+</body>
+</html>

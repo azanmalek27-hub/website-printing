@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Additional Request Field</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .test-section { margin: 30px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .result { margin-top: 20px; padding: 10px; border-radius: 4px; }
+        .success { background-color: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
+        .error { background-color: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; }
+        .info { background-color: #d1ecf1; border: 1px solid #bee5eb; color: #0c5460; }
+        button { padding: 10px 20px; margin: 5px; border: none; border-radius: 4px; cursor: pointer; }
+        .btn-primary { background-color: #007bff; color: white; }
+        textarea { width: 100%; min-height: 100px; padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Additional Request Field Diagnostic</h1>
+    
+    <div class="test-section">
+        <h2>Test Instructions</h2>
+        <div class="info">
+            <ol>
+                <li>Open <a href="http://localhost:8000/products/inkjet-printing/banner" target="_blank">Banner Configurator</a></li>
+                <li>Scroll down to "Additional Request" section</li>
+                <li>Try typing in the textarea</li>
+                <li>Check if character counter updates</li>
+                <li>Check browser console for errors</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Debug Console Commands</h2>
+        <p>Open browser console on banner page and run these commands:</p>
+        <pre style="background: #f4f4f4; padding: 15px; border-radius: 4px;">
+// Check Alpine.js component data
+let component = document.querySelector('[x-data*="bannerConfigurator"]');
+if (component && component.__x) {
+    console.log('Alpine component found:', component.__x.$data);
+    console.log('Additional Request value:', component.__x.$data.additionalRequest);
+} else {
+    console.log('Alpine component not found');
+}
+
+// Check textarea element
+let textarea = document.querySelector('textarea[x-model="additionalRequest"]');
+if (textarea) {
+    console.log('Textarea found:', textarea);
+    console.log('Textarea value:', textarea.value);
+} else {
+    console.log('Textarea not found');
+}
+
+// Check character counter
+let counter = document.querySelector('span[x-text="additionalRequest.length"]');
+if (counter) {
+    console.log('Counter found:', counter);
+    console.log('Counter text:', counter.textContent);
+} else {
+    console.log('Counter not found');
+}
+
+// Test manual input
+if (textarea) {
+    textarea.value = 'Test input';
+    textarea.dispatchEvent(new Event('input'));
+    console.log('Manual test completed');
+}
+        </pre>
+    </div>
+
+    <div class="test-section">
+        <h2>Possible Issues</h2>
+        <ul>
+            <li><strong>Alpine.js not loaded:</strong> Check if Alpine.js is properly loaded</li>
+            <li><strong>CSS issues:</strong> enhanced-input class might have display issues</li>
+            <li><strong>JavaScript errors:</strong> Other JS errors blocking Alpine.js</li>
+            <li><strong>State binding:</strong> x-model binding not working properly</li>
+            <li><strong>Character counter:</strong> x-text not updating</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>Test Textarea (Reference)</h2>
+        <p>This is how the Additional Request field should behave:</p>
+        <textarea id="test-textarea" placeholder="Type here to test..." maxlength="500"></textarea>
+        <div style="text-align: right; font-size: 12px; color: #666; margin-top: 5px;">
+            <span id="test-counter">0</span>/500
+        </div>
+    </div>
+
+    <script>
+        // Test textarea functionality
+        const testTextarea = document.getElementById('test-textarea');
+        const testCounter = document.getElementById('test-counter');
+        
+        testTextarea.addEventListener('input', function() {
+            testCounter.textContent = this.value.length;
+        });
+        
+        console.log('🔧 Additional Request Diagnostic Tool Loaded');
+        console.log('Open banner configurator and run the debug commands above');
+    </script>
+</body>
+</html>

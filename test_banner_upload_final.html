@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banner Upload Final Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; }
+        .test-section { margin: 30px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .result { margin-top: 20px; padding: 10px; border-radius: 4px; }
+        .success { background-color: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
+        .error { background-color: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; }
+        .warning { background-color: #fff3cd; border: 1px solid #ffeaa7; color: #856404; }
+        .info { background-color: #d1ecf1; border: 1px solid #bee5eb; color: #0c5460; }
+        button { padding: 10px 20px; margin: 5px; border: none; border-radius: 4px; cursor: pointer; }
+        .btn-primary { background-color: #007bff; color: white; }
+        .btn-success { background-color: #28a745; color: white; }
+        .test-step { margin: 10px 0; padding: 15px; border-left: 4px solid #007bff; background-color: #f8f9fa; }
+        .checklist { list-style-type: none; padding: 0; }
+        .checklist li { margin: 8px 0; padding: 8px; background: #f8f9fa; border-radius: 4px; }
+        .checklist li:before { content: "☐ "; margin-right: 8px; }
+        .checklist li.complete:before { content: "✅ "; }
+    </style>
+</head>
+<body>
+    <h1>🎯 Banner Upload Final Test - New Implementation</h1>
+    
+    <div class="info">
+        <strong>Implementation Changes:</strong>
+        <ul>
+            <li>Replaced Alpine.js file handling with vanilla JavaScript (like working media upload)</li>
+            <li>Added proper drag & drop event handlers</li>
+            <li>Improved file validation and error handling</li>
+            <li>Fixed file input reset after upload/delete cycles</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>🧪 Complete Test Checklist</h2>
+        <p>Open <a href="http://localhost:8000/products/inkjet-printing/banner" target="_blank">Banner Configurator</a> and perform these tests:</p>
+        
+        <ul class="checklist">
+            <li>Page loads without JavaScript errors</li>
+            <li>Upload area is visible and clickable</li>
+            <li>Click upload area opens file dialog</li>
+            <li>Select image file (JPG/PNG) uploads successfully</li>
+            <li>Uploaded file shows in UI with correct name and size</li>
+            <li>Delete button (X) works and confirms deletion</li>
+            <li>After delete, upload area reappears</li>
+            <li>Can upload again after delete (this was the main issue)</li>
+            <li>Drag & drop works (drag file to upload area)</li>
+            <li>File validation works (try unsupported file type)</li>
+            <li>Size validation works (large file > 200MB)</li>
+            <li>Console shows proper logging throughout process</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>🔍 What to Look For</h2>
+        
+        <div class="test-step">
+            <strong>Step 1: Upload Test</strong><br>
+            Console should show: "🎨 Initializing banner upload functionality..." and "✅ Banner upload elements found"
+        </div>
+        
+        <div class="test-step">
+            <strong>Step 2: File Selection</strong><br>
+            Console should show: "📁 Dropzone clicked - triggering file input" and "📋 File input changed, files: 1"
+        </div>
+        
+        <div class="test-step">
+            <strong>Step 3: Upload Process</strong><br>
+            Console should show: "🎨 Starting banner artwork upload:" followed by "✅ Upload success:"
+        </div>
+        
+        <div class="test-step">
+            <strong>Step 4: Delete Process</strong><br>
+            Console should show: "🗑️ Removing artwork:" and "✅ Delete success:"
+        </div>
+        
+        <div class="test-step">
+            <strong>Step 5: Re-upload Test</strong><br>
+            After delete, clicking upload area should work normally again (this was broken before)
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🆚 Before vs After</h2>
+        
+        <div class="error">
+            <strong>❌ Before (Broken):</strong>
+            <ul>
+                <li>Upload area clicks didn't trigger file dialog</li>
+                <li>File input had stale references</li>
+                <li>Alpine.js reactive issues with file handling</li>
+                <li>After delete, couldn't upload again</li>
+            </ul>
+        </div>
+        
+        <div class="success">
+            <strong>✅ After (Fixed):</strong>
+            <ul>
+                <li>Robust vanilla JavaScript implementation</li>
+                <li>Proper event handling for all interactions</li>
+                <li>Clean file input reset after operations</li>
+                <li>Full upload → delete → upload cycle works</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🚀 Key Implementation Details</h2>
+        
+        <div class="info">
+            <strong>New Upload Flow:</strong>
+            <ol>
+                <li><code>initializeBannerUpload()</code> - Sets up all event listeners</li>
+                <li><code>handleBannerFileSelect()</code> - Validates and processes files</li>
+                <li><code>uploadBannerArtwork()</code> - Handles API upload</li>
+                <li>Alpine.js state updated on success</li>
+                <li>File input properly reset for next use</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="warning">
+        <strong>🔧 If Issues Persist:</strong><br>
+        1. Check browser console for error messages<br>
+        2. Verify server is running on port 8000<br>
+        3. Check CSRF token is being generated correctly<br>
+        4. Try different file types and sizes<br>
+        5. Test on different browsers
+    </div>
+
+    <script>
+        let testResults = [];
+        
+        function updateTestStatus(message, success = true) {
+            const timestamp = new Date().toLocaleTimeString();
+            testResults.push({
+                time: timestamp,
+                message: message,
+                success: success
+            });
+            console.log(`${success ? '✅' : '❌'} [${timestamp}] ${message}`);
+        }
+        
+        // Monitor for test completion
+        let testInterval = setInterval(() => {
+            if (testResults.length > 0) {
+                console.log('📊 Test Results Summary:', testResults);
+            }
+        }, 30000);
+        
+        console.log('🧪 Banner Upload Test Monitor Started');
+        console.log('Open the banner configurator and perform the tests above');
+    </script>
+</body>
+</html>
